@@ -63,6 +63,10 @@
 		</nav>
 
 		<div class="ml-auto flex items-center gap-3 sm:gap-4 lg:ml-0">
+			<Button href={pagePath(lang, 'tasting')} size="sm" class="rounded-full max-sm:hidden">
+				{t.nav.cta}
+			</Button>
+			<!-- The language pair closes the bar: a utility at the edge rather than a stray nav item. -->
 			<div class="flex items-center gap-1 text-sm" role="group" aria-label={t.nav.language}>
 				{#each locales as locale, i (locale)}
 					{#if i > 0}<span class="text-faint" aria-hidden="true">/</span>{/if}
@@ -77,9 +81,6 @@
 					</a>
 				{/each}
 			</div>
-			<Button href={pagePath(lang, 'tasting')} size="sm" class="rounded-full max-sm:hidden">
-				{t.nav.cta}
-			</Button>
 			<button
 				type="button"
 				class="-mr-2 grid size-10 place-items-center rounded-full text-foreground lg:hidden"
