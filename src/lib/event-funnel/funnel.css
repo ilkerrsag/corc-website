@@ -103,6 +103,8 @@
 .funnel .cf-octag b{display:block;font-family:var(--display);font-weight:500;font-size:0.82rem;letter-spacing:0.1em;text-transform:uppercase;}
 .funnel .cf-octag i{position:absolute;width:3.5px;height:3.5px;border-radius:50%;background:var(--primary);box-shadow:0 0 4px hsl(50 98% 51% / 0.8);}
 @media (max-width:900px){
+  /* the sign takes the right corner on a narrow stage, so the step label moves left */
+  .funnel .cf-stagetag{top:14px;left:14px;right:auto;}
   .funnel .cf-octag{top:30px;right:14px;}
   .funnel .cf-octag .cf-frame{padding:8px 13px;}
   .funnel .cf-octag b{font-size:0.68rem;}
@@ -110,7 +112,8 @@
 @media (max-width:900px){
   .funnel .cf-app{grid-template-columns:1fr;height:auto;}
   .funnel .cf-panel{order:2;border-right:0;}
-  .funnel .cf-stage{order:1;position:sticky;top:0;z-index:5;height:42vh;background:var(--bg);border-bottom:1px solid var(--line);padding:10px;}
+  /* 4rem is the site header, which is sticky too: the scene parks under it, not behind it. */
+  .funnel .cf-stage{order:1;position:sticky;top:4rem;z-index:5;height:42vh;background:var(--bg);border-bottom:1px solid var(--line);padding:10px;}
   .funnel .cf-stage svg{max-height:100%;}
   .funnel .cf-steps{overflow:visible;padding:18px 20px 24px;}
   .funnel .cf-phead{padding:16px 20px 10px;}

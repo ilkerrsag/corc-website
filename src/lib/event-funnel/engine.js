@@ -1928,7 +1928,22 @@ export function mountEventFunnel(initialLang) {
       m.appendChild(back);
     }
     paintRail(); paintBar();
-    elSteps.scrollTop = Math.max(0, m.offsetTop - 8);
+    scrollToStep(m);
+  }
+  // On a wide screen the step list is its own scroller, so it scrolls itself. On a phone
+  // it is not: the page scrolls and the scene is pinned under the site header, so the
+  // window moves instead, far enough that the new question starts just below the scene.
+  function scrollToStep(m) {
+    if (getComputedStyle(elSteps).overflowY !== 'visible') {
+      elSteps.scrollTop = Math.max(0, m.offsetTop - 8);
+      return;
+    }
+    var stage = document.querySelector('.cf-stage');
+    var parked = stage ? (parseFloat(getComputedStyle(stage).top) || 0) + stage.offsetHeight : 0;
+    var y = elSteps.getBoundingClientRect().top + window.pageYOffset + m.offsetTop - parked - 12;
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    try { window.scrollTo({ top: Math.max(0, y), behavior: still ? 'auto' : 'smooth' }); }
+    catch (e) { window.scrollTo(0, Math.max(0, y)); }
   }
   function next() {
     if (idx < STEPS.length - 1) idx++;
