@@ -1933,7 +1933,10 @@ export function mountEventFunnel(initialLang) {
   // On a wide screen the step list is its own scroller, so it scrolls itself. On a phone
   // it is not: the page scrolls and the scene is pinned under the site header, so the
   // window moves instead, far enough that the new question starts just below the scene.
+  var painted = false;
   function scrollToStep(m) {
+    // The first draw is the page arriving: leave the reader at the top of it.
+    if (!painted) { painted = true; return; }
     if (getComputedStyle(elSteps).overflowY !== 'visible') {
       elSteps.scrollTop = Math.max(0, m.offsetTop - 8);
       return;
