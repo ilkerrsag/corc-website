@@ -1149,9 +1149,9 @@ export function mountEventFunnel(initialLang) {
     { id:'menu', label:'Menu', sum:function(){ return S.menu.length + ' ' + tr('cocktails') + (S.aperitifs ? ' + ' + tr('aperitifs') : '') + (S.beers ? ' + ' + tr('beer') : ''); },
       title:'Build the card.', sub:function(){ return S.service === 'self' ? 'Every cocktail is made from a CORC base, one dispenser each. Two items on the card is the minimum.' : 'Every cocktail is made from a CORC base. Two items on the card is the minimum, aperitifs and beer count.'; },
       body:function(m){
-        var wrap = el('<div class="cf-opts"></div>');
+        var wrap = el('<div class="cf-opts cf-grid"></div>');
         BASES.forEach(function (o) {
-          var b = el('<button class="cf-opt" type="button"><b>' + esc(tr(o.name)) + '</b><span class="cf-num">' +
+          var b = el('<button class="cf-opt cf-menu" type="button"><b>' + esc(tr(o.name)) + '</b><span class="cf-num">' +
                      esc(tr(o.flavour)) + '</span><i>' + esc(tr(o.build)) + '</i></button>');
           b.setAttribute('aria-pressed', S.menu.indexOf(o.id) > -1);
           b.addEventListener('click', function () {

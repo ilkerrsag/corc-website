@@ -128,6 +128,13 @@
   .funnel .cf-sumbar.cf-hasgo .cf-go{display:inline-flex;align-items:center;justify-content:center;min-width:112px;}
   .funnel .cf-steps .cf-btn:not(.cf-ghost){display:none;}
   .funnel .cf-steps .cf-btn.cf-ghost{background:none;border:0;color:var(--mut);padding:12px 0;margin-left:0 !important;text-decoration:underline;text-underline-offset:3px;}
+  /* The card list is the one multi-select in the flow, so on a phone it runs two across
+     as a palette. The build line stays on the ones actually chosen. */
+  .funnel .cf-steps .cf-opts.cf-grid{grid-template-columns:1fr 1fr;gap:8px;}
+  /* a button centres its contents, so in a stretched row the short cards would float */
+  .funnel .cf-opt.cf-menu{padding:11px 12px;display:flex;flex-direction:column;justify-content:flex-start;}
+  .funnel .cf-opt.cf-menu > i{display:none;}
+  .funnel .cf-opt.cf-menu[aria-pressed="true"] > i{display:block;}
   .funnel .cf-fields.cf-two{grid-template-columns:1fr;}
 }
 .funnel{display:block;}
