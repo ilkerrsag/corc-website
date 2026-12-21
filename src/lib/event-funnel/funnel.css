@@ -99,7 +99,9 @@
 .funnel .cf-stage{position:relative;display:grid;place-items:center;padding:20px 24px;min-height:0;}
 .funnel .cf-stage svg{width:100%;height:auto;max-height:86vh;display:block;}
 .funnel .cf-stagetag{position:absolute;top:22px;right:28px;font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--faint);}
-.funnel #probe{position:absolute;width:0;height:0;overflow:hidden;}
+/* The probe is measured, so it has to be rendered: a zero-sized, clipped box makes Safari
+   report no text length at all. Invisible and untouchable, but laid out. */
+.funnel #probe{position:absolute;top:0;left:0;width:1px;height:1px;overflow:visible;opacity:0;pointer-events:none;}
 /* The sign in the corner: the one lit thing in a room of white lines. */
 .funnel .cf-octag{position:absolute;top:46px;right:28px;text-align:right;pointer-events:none;}
 .funnel .cf-octag .cf-frame{position:relative;display:inline-block;border:1px solid var(--line);border-radius:3px;padding:12px 20px;background:var(--bg);}

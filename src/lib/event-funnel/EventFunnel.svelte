@@ -33,5 +33,5 @@
 			<div class="cf-octag" id="octag"></div>
 		</section>
 	</div>
-	<svg id="probe"></svg>
+	<svg id="probe" aria-hidden="true"></svg>
 </div>

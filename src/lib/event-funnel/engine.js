@@ -442,8 +442,12 @@ export function mountEventFunnel(initialLang) {
       var p = prog[i];
       if (p <= 0.001) continue;
       var it = ITEMS[i], nb = L0.top + i * L0.step, wmax = (LEN[i] || 0.08);
+      // The clip is the pen: it uncovers the word from the left. Once the word is written
+      // it must not clip at all, so it spans the card rather than a measured width, which
+      // some browsers cannot give us. A name never runs wider than the card by design.
+      var cw = p >= 0.999 ? (L0.mr - L0.ml + 0.01) : (wmax * Math.min(1, p) + 0.004);
       s += '<clipPath id="mc' + i + '" clipPathUnits="userSpaceOnUse"><rect x="' + (L0.ml - 0.003).toFixed(5) +
-           '" y="' + (nb - L0.name).toFixed(5) + '" width="' + (wmax * Math.min(1, p) + 0.004).toFixed(5) +
+           '" y="' + (nb - L0.name).toFixed(5) + '" width="' + cw.toFixed(5) +
            '" height="' + (L0.name * 1.6).toFixed(5) + '"/></clipPath>';
       s += '<text x="' + L0.ml + '" y="' + nb.toFixed(5) + '" font-family="Archivo Variable" font-size="' +
            L0.name.toFixed(5) + '" font-weight="400" letter-spacing="' + (L0.name * L0.nameTR).toFixed(5) +
@@ -2001,7 +2005,15 @@ export function mountEventFunnel(initialLang) {
       return '<text id="pn' + i + '" font-family="Archivo Variable" font-size="' + (L0.name*K) + '" font-weight="400" letter-spacing="' + (L0.name*L0.nameTR*K) + '">' +
              esc(tr(it.name).toUpperCase()) + '</text>';
     }).join('');
-    LEN = ITEMS.map(function (it, i) { return document.getElementById('pn' + i).getComputedTextLength() / K; });
+    LEN = ITEMS.map(function (it, i) {
+      var n = document.getElementById('pn' + i), w = 0;
+      try { w = n.getComputedTextLength() / K; } catch (e) { w = 0; }
+      // Safari reports nothing for text in a probe it treats as unrendered. The estimate
+      // only times the sweep, and too wide merely shortens it, where too narrow would
+      // leave the word cut off.
+      if (!(w > 0)) w = tr(it.name).length * L0.name * 0.78;
+      return w;
+    });
     p.innerHTML = '';
   }
 
