@@ -9,7 +9,9 @@
 .funnel{background:var(--bg);color:var(--fg);font-family:var(--sans);-webkit-font-smoothing:antialiased;}
 .funnel button{font:inherit;color:inherit;cursor:pointer;}
 .funnel .cf-app{display:grid;grid-template-columns:minmax(360px,34%) 1fr;height:calc(100svh - 4rem);}
-.funnel .cf-panel{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line);}
+/* min-width:0 so the grid cell may shrink: without it the one-line summary below sets
+   the panel's minimum width and the whole page lays out wider than the screen. */
+.funnel .cf-panel{display:flex;flex-direction:column;min-height:0;min-width:0;border-right:1px solid var(--line);}
 .funnel .cf-phead{padding:22px 30px 14px;}
 .funnel .cf-mark{font-family:var(--display);font-weight:600;letter-spacing:0.16em;font-size:0.9rem;}
 .funnel .cf-mark i{font-style:normal;color:var(--primary);}
@@ -93,6 +95,7 @@
 .funnel .cf-sumbar{border-top:1px solid var(--line);padding:13px 30px;display:flex;align-items:center;gap:14px;background:var(--bg);}
 .funnel .cf-sumbar .cf-crumbs{flex:1;min-width:0;font-size:0.8rem;color:var(--mut);line-height:1.5;}
 .funnel .cf-sumbar .cf-crumbs b{color:var(--fg);font-weight:500;}
+.funnel .cf-go{display:none;}
 .funnel .cf-stage{position:relative;display:grid;place-items:center;padding:20px 24px;min-height:0;}
 .funnel .cf-stage svg{width:100%;height:auto;max-height:86vh;display:block;}
 .funnel .cf-stagetag{position:absolute;top:22px;right:28px;font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--faint);}
@@ -113,11 +116,18 @@
   .funnel .cf-app{grid-template-columns:1fr;height:auto;}
   .funnel .cf-panel{order:2;border-right:0;}
   /* 4rem is the site header, which is sticky too: the scene parks under it, not behind it. */
-  .funnel .cf-stage{order:1;position:sticky;top:4rem;z-index:5;height:42vh;background:var(--bg);border-bottom:1px solid var(--line);padding:10px;}
+  .funnel .cf-stage{order:1;position:sticky;top:4rem;z-index:5;height:32vh;background:var(--bg);border-bottom:1px solid var(--line);padding:10px;}
   .funnel .cf-stage svg{max-height:100%;}
   .funnel .cf-steps{overflow:visible;padding:18px 20px 24px;}
   .funnel .cf-phead{padding:16px 20px 10px;}
-  .funnel .cf-sumbar{position:sticky;bottom:0;padding:11px 20px;}
+  .funnel .cf-sumbar{position:sticky;bottom:0;padding:11px 16px;gap:12px;}
+  /* The summary stays one line: it must not grow as the choices pile up. */
+  .funnel .cf-sumbar .cf-crumbs{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  /* The step's button moves into the bar, and the inline one goes quiet behind it. */
+  .funnel .cf-sumbar.cf-hasgo #send{display:none;}
+  .funnel .cf-sumbar.cf-hasgo .cf-go{display:inline-flex;align-items:center;justify-content:center;min-width:112px;}
+  .funnel .cf-steps .cf-btn:not(.cf-ghost){display:none;}
+  .funnel .cf-steps .cf-btn.cf-ghost{background:none;border:0;color:var(--mut);padding:12px 0;margin-left:0 !important;text-decoration:underline;text-underline-offset:3px;}
   .funnel .cf-fields.cf-two{grid-template-columns:1fr;}
 }
 .funnel{display:block;}

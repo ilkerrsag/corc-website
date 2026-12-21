@@ -20,8 +20,10 @@
 				<div class="cf-rail" id="rail"></div>
 			</div>
 			<div class="cf-steps" id="steps"></div>
-			<div class="cf-sumbar">
+			<div class="cf-sumbar" id="sumbar">
 				<div class="cf-crumbs" id="crumbs"></div>
+				<!-- On a phone this carries the current step's button; see syncGo in engine.js. -->
+				<button class="cf-btn cf-go" id="go" type="button"></button>
 				<button class="cf-btn" id="send" disabled>Send</button>
 			</div>
 		</section>

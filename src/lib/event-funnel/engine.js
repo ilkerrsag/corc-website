@@ -1882,7 +1882,28 @@ export function mountEventFunnel(initialLang) {
   var elSteps = document.getElementById('steps'), elRail = document.getElementById('rail'),
       elCrumbs = document.getElementById('crumbs'), elSend = document.getElementById('send'),
       elTag2 = document.getElementById('octag'),
+      elBar = document.getElementById('sumbar'), elGo = document.getElementById('go'),
       elTag = document.getElementById('stagetag');
+
+  // On a phone the step's own button sits three screens down, so the sticky bar carries it.
+  // The inline button keeps all the logic; this one copies its label and state and taps it.
+  // The last step is the exception: there the bar's own Send button already tracks the form.
+  var goWatch = null;
+  function inlineGo() { return elSteps.querySelector('.cf-btn:not(.cf-ghost)'); }
+  function syncGo() {
+    if (goWatch) { goWatch.disconnect(); goWatch = null; }
+    var b = idx === STEPS.length - 1 ? null : inlineGo();
+    elBar.classList.toggle('cf-hasgo', !!b);
+    if (!b) return;
+    var copy = function () { elGo.textContent = b.textContent; elGo.disabled = b.disabled; };
+    copy();
+    goWatch = new MutationObserver(copy);
+    goWatch.observe(b, { attributes: true, attributeFilter: ['disabled'] });
+  }
+  elGo.addEventListener('click', function () {
+    var b = inlineGo();
+    if (b && !b.disabled) b.click();
+  });
 
   function paintRail() {
     elRail.innerHTML = STEPS.map(function (s, i) {
@@ -1928,6 +1949,7 @@ export function mountEventFunnel(initialLang) {
       m.appendChild(back);
     }
     paintRail(); paintBar();
+    syncGo();
     scrollToStep(m);
   }
   // On a wide screen the step list is its own scroller, so it scrolls itself. On a phone
